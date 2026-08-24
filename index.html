@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Project 2 | Market News Classifier</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            background: #0d0f12;
+            color: #e8eaed;
+
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+
+            padding: 50px 20px;
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 760px;
+        }
+
+        /* Header */
+
+        .top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .brand-mark {
+            width: 35px;
+            height: 35px;
+
+            border-radius: 9px;
+
+            background: #22262d;
+            border: 1px solid #343941;
+
+            color: #f1f3f5;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .brand-name {
+            font-size: 17px;
+            font-weight: 600;
+
+            color: #f1f3f5;
+        }
+
+        .status {
+            font-size: 11px;
+            color: #858b94;
+
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+
+            border-radius: 50%;
+
+            background: #7ee787;
+        }
+
+        /* Main panel */
+
+        .panel {
+            background: #15181d;
+
+            border: 1px solid #292e35;
+            border-radius: 14px;
+
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 24px;
+
+            border-bottom: 1px solid #292e35;
+        }
+
+        .panel-header h1 {
+            margin: 0 0 6px;
+
+            font-size: 22px;
+            font-weight: 600;
+
+            color: #f3f4f6;
+            letter-spacing: -0.3px;
+        }
+
+        .panel-header p {
+            margin: 0;
+
+            font-size: 13px;
+            color: #858b94;
+        }
+
+        .form {
+            padding: 24px;
+        }
+
+        /* Fields */
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-size: 11px;
+            font-weight: 600;
+
+            color: #b9bec6;
+
+            letter-spacing: 0.4px;
+        }
+
+        .hint {
+            color: #656b74;
+            font-weight: normal;
+        }
+
+        textarea {
+            display: block;
+
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border: 1px solid #30353d;
+            border-radius: 9px;
+
+            background: #101216;
+
+            color: #e8eaed;
+
+            font-family: inherit;
+            font-size: 14px;
+            line-height: 1.5;
+
+            resize: vertical;
+            outline: none;
+
+            transition:
+                border-color 0.15s,
+                background 0.15s;
+        }
+
+        textarea::placeholder {
+            color: #5e646d;
+        }
+
+        textarea:focus {
+            border-color: #606771;
+            background: #111419;
+        }
+
+        #title {
+            height: 90px;
+        }
+
+        #summary {
+            height: 130px;
+        }
+
+        /* Button */
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+
+            margin-top: 2px;
+        }
+
+        button {
+            border: 1px solid #3a3f47;
+            border-radius: 8px;
+
+            padding: 11px 19px;
+
+            background: #e7e9ec;
+            color: #111318;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition:
+                background 0.15s,
+                transform 0.1s;
+        }
+
+        button:hover {
+            background: #ffffff;
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        /* Error */
+
+        .error {
+            display: none;
+
+            margin-top: 15px;
+
+            padding: 10px 12px;
+
+            border-radius: 7px;
+
+            background: #241518;
+            border: 1px solid #4a252c;
+
+            color: #ff8b96;
+
+            font-size: 12px;
+        }
+
+        /* Result */
+
+        .result {
+            display: none;
+
+            margin-top: 22px;
+
+            border: 1px solid #30353d;
+            border-radius: 10px;
+
+            background: #101216;
+
+            overflow: hidden;
+        }
+
+        .result-header {
+            padding: 12px 16px;
+
+            border-bottom: 1px solid #292e35;
+
+            font-size: 10px;
+            font-weight: 600;
+
+            color: #777e88;
+
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .result-body {
+            padding: 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .prediction {
+            font-size: 28px;
+            font-weight: 700;
+
+            color: #f4f5f6;
+
+            letter-spacing: -0.5px;
+        }
+
+        .confidence {
+            font-size: 13px;
+
+            color: #858b94;
+        }
+
+        /* Footer */
+
+        .footer {
+            margin-top: 16px;
+
+            text-align: center;
+
+            color: #555b64;
+
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .footer strong {
+            color: #858b94;
+            font-weight: 500;
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+<div class="wrapper">
+
+    <!-- Header -->
+
+    <div class="top">
+
+        <div class="brand">
+
+            <div class="brand-mark">
+                M
+            </div>
+
+            <div class="brand-name">
+                Market Classifier
+            </div>
+
+        </div>
+
+        <div class="status">
+
+            <span class="status-dot"></span>
+
+            Model ready
+
+        </div>
+
+    </div>
+
+
+    <!-- Main panel -->
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <h1>Analyze Financial News</h1>
+
+            <p>
+                Enter a news headline and optionally provide its summary.
+            </p>
+
+        </div>
+
+
+        <div class="form">
+
+            <div class="field">
+
+                <label for="title">
+                    NEWS TITLE
+                </label>
+
+                <textarea
+                    id="title"
+                    placeholder="Example: Federal Reserve signals possible rate cut..."
+                ></textarea>
+
+            </div>
+
+
+            <div class="field">
+
+                <label for="summary">
+
+                    ARTICLE SUMMARY
+
+                    <span class="hint">
+                        — optional
+                    </span>
+
+                </label>
+
+                <textarea
+                    id="summary"
+                    placeholder="Enter the generated article summary..."
+                ></textarea>
+
+            </div>
+
+
+            <div class="actions">
+
+                <button
+                    id="predictButton"
+                    onclick="predict()"
+                >
+                    Run Prediction
+                </button>
+
+            </div>
+
+
+            <div
+                id="error"
+                class="error"
+            ></div>
+
+
+            <div
+                id="result"
+                class="result"
+            >
+
+                <div class="result-header">
+                    Prediction Result
+                </div>
+
+                <div class="result-body">
+
+                    <div
+                        id="prediction"
+                        class="prediction"
+                    >
+                        -
+                    </div>
+
+                    <div
+                        id="confidence"
+                        class="confidence"
+                    ></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Project information -->
+
+    <div class="footer">
+
+        <strong>Project 2</strong>
+        &nbsp;·&nbsp;
+        M.Subhan
+        &nbsp;·&nbsp;
+        LMXG-1.20
+
+        <br>
+
+        Financial News → Market Behaviour
+
+    </div>
+
+</div>
+
+
+<script>
+
+async function predict() {
+
+    const title =
+        document
+        .getElementById("title")
+        .value
+        .trim();
+
+    const summary =
+        document
+        .getElementById("summary")
+        .value
+        .trim();
+
+    const button =
+        document.getElementById("predictButton");
+
+    const result =
+        document.getElementById("result");
+
+    const prediction =
+        document.getElementById("prediction");
+
+    const confidence =
+        document.getElementById("confidence");
+
+    const error =
+        document.getElementById("error");
+
+
+    if (!title) {
+
+        error.textContent =
+            "Please enter a news title.";
+
+        error.style.display =
+            "block";
+
+        return;
+    }
+
+
+    error.style.display =
+        "none";
+
+    result.style.display =
+        "none";
+
+    button.disabled =
+        true;
+
+    button.textContent =
+        "Running...";
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/predict",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        title: title,
+                        summary: summary
+                    })
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error ||
+                "Prediction failed."
+            );
+        }
+
+
+        const label =
+            (
+                data.label ||
+                data.prediction ||
+                data.class ||
+                "Unknown"
+            ).toUpperCase();
+
+
+        prediction.textContent =
+            label;
+
+
+        if (data.confidence !== undefined) {
+
+            confidence.textContent =
+                "Confidence: " +
+                (
+                    Number(data.confidence) * 100
+                ).toFixed(1) +
+                "%";
+
+        } else {
+
+            confidence.textContent =
+                "";
+
+        }
+
+
+        result.style.display =
+            "block";
+
+    }
+
+    catch (err) {
+
+        error.textContent =
+            err.message;
+
+        error.style.display =
+            "block";
+
+    }
+
+    finally {
+
+        button.disabled =
+            false;
+
+        button.textContent =
+            "Run Prediction";
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>
